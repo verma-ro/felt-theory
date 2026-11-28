@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f3ecdf;
+  --foreground: #1c1915;
+  --card: #fffaf3;
+  --card-foreground: #1c1915;
+  --primary: #1b6244;
+  --primary-foreground: #f6f1e7;
+  --secondary: #efe4d2;
+  --secondary-foreground: #1c1915;
+  --muted: #efe4d2;
+  --muted-foreground: #5c5348;
+  --accent: #efe4d2;
+  --accent-foreground: #1c1915;
+  --destructive: #9c2f2f;
+  --border: #e3d5c0;
+  --input: #e3d5c0;
+  --ring: #1b6244;
+  --radius: 0.8rem;
+  --felt: #146344;
+  --felt-deep: #0c3324;
+  --gold: #a97832;
+  --cream: #f7f1e6;
+  --ink: #1c1915;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-felt: var(--felt);
+  --color-felt-deep: var(--felt-deep);
+  --color-gold: var(--gold);
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --font-sans: var(--font-outfit);
+  --font-serif: var(--font-fraunces);
+  --radius-lg: var(--radius);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(185, 140, 70, 0.16), transparent 50%),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-outfit), "Outfit", sans-serif;
+}
+
+h1,
+h2,
+.font-serif {
+  font-family: var(--font-fraunces), "Fraunces", serif;
+  font-optical-sizing: auto;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.felt {
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(255, 255, 255, 0.08), transparent 55%),
+    radial-gradient(ellipse at 50% 120%, #071c14, #0e3b28 42%, #18724d 78%);
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.35);
+}
+
+.felt-rail {
+  background:
+    linear-gradient(180deg, #6a4324, #3a2414 18%, #2a1a10 80%, #1a100c);
+  box-shadow:
+    0 18px 40px rgba(40, 22, 8, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.pcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fffdf8, #f3eadc);
+  color: #1c1915;
+  box-shadow:
+    0 10px 18px rgba(0, 0, 0, 0.22),
+    inset 0 0 0 1px rgba(80, 50, 20, 0.08);
+  user-select: none;
+  overflow: hidden;
+}
+
+.pcard.red {
+  color: #a3262c;
+}
+
+.pcard.back {
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.18), transparent 40%),
+    repeating-linear-gradient(45deg, #0f4a32 0 6px, #146344 6px 12px);
+  box-shadow:
+    0 10px 18px rgba(0, 0, 0, 0.25),
+    inset 0 0 0 3px #e6d3a4,
+    inset 0 0 0 6px #0f4a32;
+}
+
+.cell-H { background: #d7e6fb; color: #173e86; }
+.cell-S { background: #f4e4bc; color: #6a4d0d; }
+.cell-D { background: #d3f0e1; color: #0d5a36; }
+.cell-P { background: #eadcfb; color: #5a2d88; }
+.cell-R { background: #f8d4d2; color: #8a2420; }
+
+.cell-H[data-active="true"],
+.cell-S[data-active="true"],
+.cell-D[data-active="true"],
+.cell-P[data-active="true"],
+.cell-R[data-active="true"] {
+  outline: 2px solid #1c1915;
+  outline-offset: 1px;
+}
+
+@media (max-width: 767px) {
+  .app-pad {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+}
