@@ -15,6 +15,11 @@ const LINKS = [
   { href: "/play", label: "Table", icon: Spade },
 ];
 
+function isActive(pathname: string, href: string) {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  return path === href;
+}
+
 export function Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { rules, setRules } = useGame();
@@ -31,7 +36,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </Link>
         <nav className="hidden items-center gap-1 md:flex">
           {LINKS.map((link) => {
-            const active = pathname === link.href;
+            const active = isActive(pathname, link.href);
             const Icon = link.icon;
             return (
               <Link
@@ -56,7 +61,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-black/10 bg-[#fffaf3]/95 backdrop-blur md:hidden">
         <div className="grid grid-cols-4 px-2 pt-1 pb-[max(0.4rem,env(safe-area-inset-bottom))]">
           {LINKS.map((link) => {
-            const active = pathname === link.href;
+            const active = isActive(pathname, link.href);
             const Icon = link.icon;
             return (
               <Link key={link.href} href={link.href} className={cn("flex flex-col items-center gap-0.5 py-2 text-xs", active ? "text-felt" : "text-ink/60")}>

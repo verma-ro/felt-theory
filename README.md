@@ -16,7 +16,7 @@ Open [http://127.0.0.1:3847](http://127.0.0.1:3847).
 
 ## Deploy
 
-Connect the repo to Netlify. The site is a static export, so the settings in `netlify.toml` are enough: build command `npm run build`, publish directory `out`. No environment variables.
+Pushes to `main` build the static export and publish it with GitHub Actions to [https://verma-ro.github.io/felt-theory/](https://verma-ro.github.io/felt-theory/). `basePath` and `assetPrefix` are `/felt-theory`, so the pages, assets, and links stay on that subpath. No environment variables.
 
 - **Chart** — hard totals, soft totals, and pairs. Tap a cell for the expected value of each play.
 - **Odds** — any hand against any upcard. Stand, hit, double, and split are counted from the shoe, with the dealer’s bust rate and your bust rate if you hit.
