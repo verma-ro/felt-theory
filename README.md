@@ -14,6 +14,10 @@ npm run dev -- -p 3847
 
 Open [http://127.0.0.1:3847](http://127.0.0.1:3847).
 
+## Deploy
+
+Connect the repo to Netlify. The site is a static export, so the settings in `netlify.toml` are enough: build command `npm run build`, publish directory `out`. No environment variables.
+
 - **Chart** — hard totals, soft totals, and pairs. Tap a cell for the expected value of each play.
 - **Odds** — any hand against any upcard. Stand, hit, double, and split are counted from the shoe, with the dealer’s bust rate and your bust rate if you hit.
 - **Drill** — random hands, immediate feedback, and a record stored in this browser. Misses show up again.

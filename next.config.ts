@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Fully client-side app: the build writes static HTML into `out/` for Netlify.
+  output: "export",
 };
 
 export default nextConfig;

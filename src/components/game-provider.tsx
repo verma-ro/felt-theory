@@ -28,7 +28,7 @@ function complete(chart: StrategyChart | null | undefined): chart is StrategyCha
   return Boolean(chart && chart.hard?.["16"]?.length === 10 && chart.pairs?.["0"]?.length === 10);
 }
 
-const bundled = bundledChart as StrategyChart;
+const bundled = bundledChart as unknown as StrategyChart;
 if (complete(bundled)) memory.set(bundled.key, bundled);
 
 let queue: Promise<void> = Promise.resolve();
